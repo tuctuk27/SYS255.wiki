@@ -1,0 +1,1 @@
+sudo journalctl -u sshd --no-pager | tail -n 50
