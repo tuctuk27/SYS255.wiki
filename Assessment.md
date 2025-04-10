@@ -1,3 +1,5 @@
+
+1. MAKE SURE BLOG IS ON LAN!!!!
 1. root, Ch@mpl@1n!22
 1. https://www.digitalocean.com/community/tutorials/how-to-add-and-delete-users-on-a-centos-7-server
 1. nmtui works for blog01
