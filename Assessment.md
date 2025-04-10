@@ -12,66 +12,41 @@ Perfect — since you're on CentOS (likely CentOS 7 or 8), and you already know 
 
 ✅ Install WordPress on CentOS (after AD domain join & HTTP server install)
 📦 1. Install PHP, MariaDB, and Dependencies
-bash
-Copy
-Edit
 sudo yum install epel-release -y
 sudo yum install php php-mysqlnd php-fpm php-xml php-mbstring mariadb-server mariadb wget unzip -y
+
 ▶️ 2. Enable and Start Services
-bash
-Copy
-Edit
 sudo systemctl enable --now mariadb
 sudo systemctl enable --now httpd
+
 🛠️ 3. Secure MariaDB and Create WordPress DB
-bash
-Copy
-Edit
 sudo mysql_secure_installation
+
 Then log in to MySQL:
-
-bash
-Copy
-Edit
 sudo mysql -u root -p
-Create the database and user:
 
-sql
-Copy
-Edit
+Create the database and user:
 CREATE DATABASE wordpress;
 CREATE USER 'wpuser'@'localhost' IDENTIFIED BY 'StrongPassword123!';
 GRANT ALL PRIVILEGES ON wordpress.* TO 'wpuser'@'localhost';
 FLUSH PRIVILEGES;
 EXIT;
+
 🌐 4. Download and Configure WordPress
-bash
-Copy
-Edit
 cd /var/www/html
 sudo wget https://wordpress.org/latest.tar.gz
 sudo tar -xvzf latest.tar.gz
 sudo cp -r wordpress/* .
 sudo rm -rf wordpress latest.tar.gz
-Set permissions:
 
-bash
-Copy
-Edit
+Set permissions:
 sudo chown -R apache:apache /var/www/html
 sudo chmod -R 755 /var/www/html
+
 📝 5. Configure Apache (if needed)
 Edit /etc/httpd/conf/httpd.conf or create a new virtual host:
-
-bash
-Copy
-Edit
 sudo nano /etc/httpd/conf.d/wordpress.conf
 Paste:
-
-apache
-Copy
-Edit
 <VirtualHost *:80>
     DocumentRoot /var/www/html
     ServerName blog01.corp.local
@@ -80,17 +55,11 @@ Edit
         AllowOverride All
     </Directory>
 </VirtualHost>
+
 Enable .htaccess support:
-
-bash
-Copy
-Edit
 sudo sed -i 's/AllowOverride None/AllowOverride All/g' /etc/httpd/conf/httpd.conf
-Restart Apache:
 
-bash
-Copy
-Edit
+Restart Apache:
 sudo systemctl restart httpd
 🌍 6. Finalize WordPress Setup
 Go to http://blog01.corp.local in your browser.
