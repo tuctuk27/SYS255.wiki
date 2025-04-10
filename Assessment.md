@@ -6,3 +6,4 @@
 1. 10.0.5.11/24, 10.0.5.2, 10.0.5.6, tucker.local
 1. DNS Manager on ad-assessment - forward and reverse lookups zones
 1. https://docs.google.com/document/d/1Yf4omb9Pmdcs3XWryZQOPSbHlOEanyYGunWBrC2tSd4/edit?tab=t.0#heading=h.ok7cnz9eve7y - disable remote sshd access
+1. https://www.youtube.com/watch?v=RvYvNDCEjIw - make sure to install httpd
